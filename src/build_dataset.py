@@ -81,7 +81,7 @@ def main():
     # 过滤：长度 4-60 字、含中文、去重
     df = df[(df["n_chars"] >= 4) & (df["n_chars"] <= 60)]
     df = df[df["title"].map(lambda x: bool(WANGWEN.search(x)))]
-    # 统一时间窗：三个来源存档起止时间差异很大（见报告的“数据问题”一节），
+    # 统一时间窗：三个来源存档起止时间差异很大（见报告"数据问题"一节），
     # 本版保留完整样本以维持类别覆盖，正式采集阶段再按日增量对齐时间窗。
     df["publish_date"] = df["publish_date"].fillna("")
     before = len(df)

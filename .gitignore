@@ -1,0 +1,8 @@
+# 数据与运行产物不入库
+data/raw/
+data/processed/dataset.csv
+outputs/*.png
+outputs/metrics.json
+outputs/eda_stats.json
+__pycache__/
+*.pyc

@@ -43,14 +43,28 @@ pip install requests pandas numpy scikit-learn matplotlib jieba
 │   ├── eda.py               # 类别分布、长度分布
 │   ├── baseline.py          # 5 个模型 × 同源 CV / 固定标签 CV / 跨源迁移
 │   └── make_report.py       # 用模板 + 图表生成单文件 HTML 报告
-├── report/report_template.html   # 报告模板（占位符 {{IMG:xxx.png}}）
-├── data/processed/sample_200.csv # 分层抽样的 200 条数据样例（8 类各 25 条）
-└── outputs/                      # 运行脚本后生成图表与 metrics.json
+└── data/processed/
+    ├── README.md            # 字段说明与重建完整数据的步骤
+    └── sample_preview.csv   # 17 行样例，三源 × 8 类均有覆盖
 ```
+
+## 未随仓库上传的内容
+
+本次上传走的是 GitHub API 文本通道，单文件容量受限，以下文件留在本地：
+
+| 文件 | 体积 | 影响 |
+| --- | --- | --- |
+| `data/raw/*.csv` | 约 1.2 MB | 原始采集结果，可由三条采集脚本重建 |
+| `data/processed/dataset.csv` | 845 KB | 5336 条建模数据，可重建 |
+| `outputs/*.png`、`metrics.json` | 约 250 KB | 图表与指标，跑 `eda.py` / `baseline.py` 可重建 |
+| `report/report_template.html` | 28 KB | 报告模板；`make_report.py` 依赖它，单独上传前该脚本无法运行 |
+| `开题报告.html` | 356 KB | 已交付的单文件报告（图片 base64 内嵌） |
+
+因此本仓库是「代码 + 文档 + 样本」的最小可读版本，不是完整的交付物快照。
 
 ## 数据说明
 
-仓库不含完整数据集：原始采集约 1.2 MB CSV、清洗后 dataset.csv 845 KB，体积超出直接提交的范围，因此只保留 data/processed/sample_200.csv（每类 25 条，字段与正式数据完全一致）。
+`data/processed/sample_preview.csv` 共 17 行，每行均与完整 `dataset.csv` 逐字段比对过（标题、标签、字数、日期、URL 完全一致），用于展示字段结构，不代表全量分布。
 
 要得到完整数据集，按顺序运行三条采集脚本即可（约 3 分钟，总计 5400 余条）：
 
@@ -66,7 +80,7 @@ python src/build_dataset.py       # 清洗、去重、映射 -> data/processed/d
 ```powershell
 python src/eda.py                 # 出图 1、图 2
 python src/baseline.py            # 出表 5–7 与图 3、4、5，写 outputs/metrics.json
-python src/make_report.py         # 生成单文件 HTML 报告（图片以 base64 内嵌）
+python src/make_report.py         # 生成单文件 HTML 报告（需 report/report_template.html）
 ```
 
 随机种子固定为 42，重跑结果一致（并行浮点顺序可能带来 ±0.005 波动）。
@@ -77,7 +91,7 @@ python src/make_report.py         # 生成单文件 HTML 报告（图片以 base
 
 ## 已知问题（详见报告的第六节）
 
-- 标签是弱标签：来自平台栏目归属而非人工判读，存在串味（人民网娱乐频道混入政策稿、B 站"知识"分区混入探险视频），噪声率尚未量化；
+- 标签是弱标签：来自平台栏目归属而非人工判读，存在串味（人民网娱乐频道混入政策稿、B 站“知识”分区混入探险视频），噪声率尚未量化；
 - 三个来源存档时间跨度不一致（人民网最早到 2016 年，新浪集中在 2024–2026 年，B 站 2017–2025 年），跨源差异里混入了时间漂移；
 - 类别严重不平衡：娱乐 1160 条 vs 教育 50 条，且教育类只来自人民网；
 - 跨源实验的类别集合逐对不同（2/4/5 类），macro-F1 只能在同一类别集合内比较。

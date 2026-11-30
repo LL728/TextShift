@@ -5,6 +5,7 @@
 说明：lid 为栏目编号，脚本已逐条核对返回域名，确保标签与栏目一致；
       采集时按发布时间截断（早于 CUTOFF 即停止翻页），减少时间跨度差异。
 """
+import csv
 import os
 import sys
 import time

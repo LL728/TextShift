@@ -1,9 +1,5 @@
 # -*- coding: utf-8 -*-
-"""把模板里的图片占位符替换为 base64，输出自包含 HTML 开题报告。
-
-用法：先跑 eda.py 与 baseline.py 生成 outputs/*.png，再执行本脚本。
-默认输出到 report/ 目录，可用环境变量 REPORT_DEST 指定其他目录。
-"""
+"""把模板里的图片占位符替换为 base64，输出自包含 HTML 开题报告。"""
 import base64
 import os
 import re
@@ -14,6 +10,7 @@ from common import OUT_DIR  # noqa: E402
 
 TPL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "report", "report_template.html")
+# 输出目录默认是项目根目录，可用环境变量 REPORT_DEST 覆盖
 DEST_DIR = os.environ.get("REPORT_DEST", os.path.dirname(TPL))
 DEST = os.path.join(DEST_DIR, "开题报告.html")
 

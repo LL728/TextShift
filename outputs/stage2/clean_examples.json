@@ -1,0 +1,37 @@
+[
+  {
+    "source": "人民网",
+    "channel": "国际",
+    "before": "美联储“褐皮书”：美国经济不确定性居高位　关税推高物价",
+    "after": "美联储“褐皮书”：美国经济不确定性居高位 关税推高物价",
+    "rules": "R2_fullspace;R3_whitespace"
+  },
+  {
+    "source": "人民网",
+    "channel": "国际",
+    "before": "国际观察｜翻番的钢铝关税　倍增的反制和反噬",
+    "after": "国际观察｜翻番的钢铝关税 倍增的反制和反噬",
+    "rules": "R2_fullspace;R3_whitespace"
+  },
+  {
+    "source": "人民网",
+    "channel": "国际",
+    "before": "李在明：拼经济保民生　寻求韩朝对话",
+    "after": "李在明：拼经济保民生 寻求韩朝对话",
+    "rules": "R2_fullspace;R3_whitespace"
+  },
+  {
+    "source": "人民网",
+    "channel": "国际",
+    "before": "国际观察丨双线交锋激烈博弈　俄乌谈判考验政治耐力",
+    "after": "国际观察丨双线交锋激烈博弈 俄乌谈判考验政治耐力",
+    "rules": "R2_fullspace;R3_whitespace"
+  },
+  {
+    "source": "人民网",
+    "channel": "教育",
+    "before": "高校招收贫困生的专项计划都招谁　教育部发文明确",
+    "after": "高校招收贫困生的专项计划都招谁 教育部发文明确",
+    "rules": "R2_fullspace;R3_whitespace"
+  }
+]

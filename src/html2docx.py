@@ -21,6 +21,8 @@ from docx.shared import Cm, Pt, RGBColor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "report", "开题报告.html")
 OUT = os.path.join(ROOT, "report", "开题报告.docx")
+if len(sys.argv) >= 3:
+    SRC, OUT = sys.argv[1], sys.argv[2]
 
 CN = "宋体"
 CN_HEI = "黑体"
